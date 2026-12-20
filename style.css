@@ -755,6 +755,49 @@ nav {
 }
 
 
+/* Awards carousel */
+
+#awards .award-grid {
+    display: grid;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 1.5rem) / 2);
+    gap: 1.5rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding-block: 4px 12px;
+}
+#awards .award-card { scroll-snap-align: start; }
+#awards .award-carousel-controls:not([hidden]) {
+    display: flex; align-items: center; justify-content: center;
+    gap: 1rem; margin-top: 1rem;
+}
+#awards .award-carousel-controls button {
+    cursor: pointer; color: var(--blue); background: var(--surface);
+    border: 1px solid var(--border); border-radius: 8px;
+    min-width: 44px; min-height: 44px; font-size: 1.5rem;
+}
+#awards .award-carousel-controls button:disabled { opacity: .4; cursor: default; }
+#awards .award-dots { display: flex; align-items: center; gap: .25rem; }
+#awards .award-dots button {
+    min-width: 28px; min-height: 44px; border: 0; background: transparent;
+    display: grid; place-items: center;
+}
+#awards .award-dots button::before {
+    content: ""; width: 9px; height: 9px; border-radius: 50%;
+    background: var(--muted);
+}
+#awards .award-dots button[aria-current="true"]::before { background: var(--blue); }
+#awards .award-position { text-align: center; color: var(--muted); font-size: .85rem; margin-top: .5rem; }
+@media (max-width: 768px) {
+    #awards .award-grid { grid-auto-columns: 100%; gap: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    #awards .award-grid { scroll-behavior: auto; }
+}
+
+
 /* Award card */
 
 .award-card {
